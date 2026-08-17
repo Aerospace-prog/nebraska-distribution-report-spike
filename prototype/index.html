@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nebraska OEM Distribution Spike</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 980px; margin: 40px auto; padding: 0 20px; }
+    h1 { margin-bottom: 4px; }
+    .muted { color: #666; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 14px; margin: 28px 0; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; background: #fff; }
+    .label { font-size: 14px; color: #666; }
+    .value { font-size: 30px; font-weight: 700; margin-top: 6px; }
+    .bar { background: #eee; border-radius: 999px; height: 12px; overflow: hidden; }
+    .fill { height: 100%; background: #2f7ed8; }
+    table { border-collapse: collapse; width: 100%; margin-top: 24px; }
+    th, td { text-align: left; border-bottom: 1px solid #eee; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Nebraska OEM Distribution</h1>
+  <p class="muted">Prototype for the Flatcar LFX 2026 Term 3 distribution-report milestone.</p>
+
+  <div id="cards" class="grid"></div>
+
+  <table>
+    <thead>
+      <tr><th>OEM / Platform</th><th>Instances</th><th>Share</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    fetch("sample.json")
+      .then(r => r.json())
+      .then(data => {
+        const cards = document.getElementById("cards");
+        const rows = document.getElementById("rows");
+
+        for (const item of data.distributions) {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="label">${item.oem}</div>
+            <div class="value">${item.instances}</div>
+            <div class="bar"><div class="fill" style="width:${item.percentage}%"></div></div>
+            <div class="label">${item.percentage}%</div>
+          `;
+          cards.appendChild(card);
+
+          const row = document.createElement("tr");
+          row.innerHTML = `<td>${item.oem}</td><td>${item.instances}</td><td>${item.percentage}%</td>`;
+          rows.appendChild(row);
+        }
+      });
+  </script>
+</body>
+</html>

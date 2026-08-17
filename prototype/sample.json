@@ -1,0 +1,31 @@
+{
+  "groupId": "demo-group",
+  "window": "1 day",
+  "distributions": [
+    {
+      "oem": "azure",
+      "instances": 42,
+      "percentage": 42.0
+    },
+    {
+      "oem": "aws",
+      "instances": 31,
+      "percentage": 31.0
+    },
+    {
+      "oem": "gcp",
+      "instances": 17,
+      "percentage": 17.0
+    },
+    {
+      "oem": "vmware",
+      "instances": 6,
+      "percentage": 6.0
+    },
+    {
+      "oem": "unknown",
+      "instances": 4,
+      "percentage": 4.0
+    }
+  ]
+}
